@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 5 Months My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f9d5e5 0%, #d6eaf8 100%);
+            color: #4a4a4a;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header & Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #e83e8c;
+            margin-bottom: 1rem;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #6c5ce7;
+            margin-bottom: 2rem;
+            animation: fadeInUp 2.5s ease-out;
+        }
+
+        /* Love Counter */
+        .love-counter {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+            animation: fadeIn 3s ease-out;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fd79a8;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #e3f2fd, #f3e5f5);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: #fd79a8;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            width: 50%;
+            padding: 20px 40px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #e83e8c;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #fd79a8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -20px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -20px;
+        }
+
+        /* Future Dreams Section */
+        .future-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #fff3cd, #e8f5e8);
+        }
+
+        .future-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dream-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .dream-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dream-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fd79a8;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #f3e5f5, #e3f2fd);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2d3436;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            border: 2px solid #e3f2fd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #e3f2fd;
+            transform: translateY(-2px);
+        }
+
+        .quiz-feedback {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #e83e8c;
+            margin-top: 1rem;
+            min-height: 60px;
+        }
+
+        /* Love Letter Section */
+        .love-letter {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #ffebee 0%, #e3f2fd 100%);
+            text-align: center;
+        }
+
+        .letter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .letter-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #2d3436;
+            text-align: left;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-style: italic;
+            color: #e83e8c;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fd79a8;
+            transform: rotate(45deg);
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fd79a8;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            background: #e83e8c;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #fd79a8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 20px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-icon,
+            .timeline-item:nth-child(even) .timeline-icon {
+                left: 30px;
+                right: auto;
+            }
+            
+            .dreams-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Animation -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- Music Controls -->
+    <div class="music-controls">
+        <button class="music-btn" id="musicToggle">♪</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Happy 5 Months, My Love 💕</h1>
+        <p>Every moment with you is a beautiful memory in the making</p>
+        
+        <!-- Love Counter -->
+        <div class="love-counter">
+            <h2>Our Time Together</h2>
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <div class="number" id="days">0</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="counter-item">
+                    <div class="number" id="hours">0</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="counter-item">
+                    <div class="number" id="minutes">0</div>
+                    <div class="label">Minutes</div>
+                </div>
+                <div class="counter-item">
+                    <div class="number" id="seconds">0</div>
+                    <div class="label">Seconds</div>
+                </div>
+            </div>
+            <p>Since that beautiful day when our hearts connected</p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #e83e8c;">Our Beautiful Journey</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">💌</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 1</div>
+                    <p>The beginning of something beautiful, discovering each other's hearts and building our first precious memories together.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">✨</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 2</div>
+                    <p>Learning each other's rhythms and creating our own special ways of staying connected across the distance.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">🌙</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 3</div>
+                    <p>Finding comfort in our shared moments, whether through messages or thoughts of each other under the same moon.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">💫</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 4</div>
+                    <p>Growing stronger in our bond, learning that true connection transcends physical presence and time zones.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">💕</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 5</div>
+                    <p>Building dreams together, cherishing every shared moment, and looking forward to our beautiful future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Dreams Section -->
+    <section class="future-section">
+        <div class="future-container">
+            <h2 style="color: #e83e8c; margin-bottom: 1rem;">Our Future Dreams Together</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #636e72;">The beautiful plans we're building across the miles</p>
+            
+            <div class="dreams-grid">
+                <div class="dream-card">
+                    <div class="dream-icon">🏡</div>
+                    <h3>Our First Home</h3>
+                    <p>Creating a space filled with love, laughter, and beautiful memories together</p>
+                </div>
+                
+                <div class="dream-card">
+                    <div class="dream-icon">✈️</div>
+                    <h3>Travel Adventures</h3>
+                    <p>Exploring the world together, making memories in every corner of the globe</p>
+                </div>
+                
+                <div class="dream-card">
+                    <div class="dream-icon">🌅</div>
+                    <h3>Morning Rituals</h3>
+                    <p>Waking up together, sharing coffee, and watching sunrises side by side</p>
+                </div>
+                
+                <div class="dream-card">
+                    <div class="dream-icon">🌟</div>
+                    <h3>Growing Together</h3>
+                    <p>Supporting each other's dreams and building a beautiful life journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section">
+        <div class="quiz-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #e83e8c;">Our Future Dreams Quiz 💭</h2>
+            
+            <div class="quiz-question" id="question">What's the first thing we should do when we close the distance?</div>
+            
+            <div class="quiz-options" id="options">
+                <div class="quiz-option" onclick="checkAnswer(0)">Cook our first meal together</div>
+                <div class="quiz-option" onclick="checkAnswer(1)">Take a long walk holding hands</div>
+                <div class="quiz-option" onclick="checkAnswer(2)">Watch the sunrise together</div>
+                <div class="quiz-option" onclick="checkAnswer(3)">Build our first piece of furniture</div>
+            </div>
+            
+            <div class="quiz-feedback" id="feedback"></div>
+            
+            <button onclick="nextQuestion()" style="
+                background: #e83e8c;
+                color: white;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                cursor: pointer;
+                width: 100%;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+            " onmouseover="this.style.background='#fd79a8'" onmouseout="this.style.background='#e83e8c'">
+                Next Dream Question
+            </button>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="love-letter">
+        <div class="letter-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #e83e8c;">My Love Letter to You</h2>
+            
+            <div class="letter-content">
+                <p>My dearest love,</p>
+                
+                <p>These five months have been the most beautiful journey of my life, even across the miles. Every day with you feels like a blessing, every moment a treasure that distance cannot diminish.</p>
+                
+                <p>I love the way we've built our connection through our unique ways of staying close, proving that true love transcends physical boundaries. Your presence in my life, even from afar, fills my heart with so much joy.</p>
+                
+                <p>I dream of our future together - the home we'll build, the adventures we'll share, the life we'll create. I imagine waking up next to you, sharing morning coffee, and building a lifetime of memories.</p>
+                
+                <p>Thank you for choosing to love me, for being patient through the distance, and for making every moment we have together special. You've shown me that love isn't about proximity, but about connection.</p>
+                
+                <p>I love you more every day, and I can't wait to build our beautiful future together.</p>
+                
+                <p>I love you more every day ❤️</p>
+            </div>
+            
+            <div class="letter-signature">
+                <p>Forever yours,</p>
+                <p>Suhani</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with love by Suhani ✨</p>
+        <p>Love knows no distance</p>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <!-- Replace with your actual romantic song -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-gentle-rain-1335.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Configuration - UPDATE THIS DATE!
+        const START_DATE = new Date('2023-10-01T00:00:00'); // Your anniversary date
+        
+        // Love Counter
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - START_DATE;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCounter, 1000);
+        updateCounter();
+        
+        // Floating Hearts Animation
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        createHearts();
+        
+        // Quiz Game - Future Focused Questions
+        const quizQuestions = [
+            {
+                question: "What's the first thing we should do when we close the distance?",
+                options: ["Cook our first meal together", "Take a long walk holding hands", "Watch the sunrise together", "Build our first piece of furniture"],
+                correct: 1,
+                message: "Yes! I can't wait to finally hold your hand and take that long walk together 🌟"
+            },
+            {
+                question: "Where should we go for our first vacation together?",
+                options: ["Beach paradise", "Mountain retreat", "City exploration", "Countryside escape"],
+                correct: 0,
+                message: "Perfect! A beach vacation sounds magical - sun, sand, and us together at last 🏖️"
+            },
+            {
+                question: "What's our dream home feature?",
+                options: ["A cozy reading nook", "A garden with flowers", "A kitchen for cooking together", "A balcony with city views"],
+                correct: 2,
+                message: "Exactly! Cooking together in our own kitchen will be so special 🍳"
+            },
+            {
+                question: "What tradition should we start when we're together?",
+                options: ["Weekly date nights", "Morning coffee together", "Sunday hikes", "Cooking new recipes weekly"],
+                correct: 1,
+                message: "Yes! Morning coffee together sounds perfect - starting every day with you ☕"
+            },
+            {
+                question: "What's our first big project together?",
+                options: ["Designing our home", "Starting a garden", "Learning a new skill", "Travel planning"],
+                correct: 0,
+                message: "Absolutely! I can't wait to design our home and make it truly ours 🏡"
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let quizAnswered = false;
+        
+        function checkAnswer(selected) {
+            if (quizAnswered) return;
+            
+            const options = document.querySelectorAll('.quiz-option');
+            const correctIndex = quizQuestions[currentQuestion].correct;
+            
+            options.forEach((option, index) => {
+                if (index === correctIndex) {
+                    option.style.background = '#d4edda';
+                    option.style.borderColor = '#c3e6cb';
+                } else if (index === selected && index !== correctIndex) {
+                    option.style.background = '#f8d7da';
+                    option.style.borderColor = '#f5c6cb';
+                }
+                option.style.cursor = 'default';
+            });
+            
+            document.getElementById('feedback').textContent = 
+                selected === correctIndex ? 
+                quizQuestions[currentQuestion].message : 
+                "A beautiful idea! I think " + quizQuestions[currentQuestion].options[correctIndex].toLowerCase() + " would be perfect for us 💕";
+            
+            quizAnswered = true;
+        }
+        
+        function nextQuestion() {
+            if (!quizAnswered && currentQuestion < quizQuestions.length - 1) return;
+            
+            currentQuestion = (currentQuestion + 1) % quizQuestions.length;
+            quizAnswered = false;
+            
+            document.getElementById('question').textContent = quizQuestions[currentQuestion].question;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            quizQuestions[currentQuestion].options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'quiz-option';
+                optionEl.textContent = option;
+                optionEl.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            document.getElementById('feedback').textContent = '';
+        }
+        
+        // Music Control
+        const musicToggle = document.getElementById('musicToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let musicPlaying = false;
+        
+        musicToggle.addEventListener('click', () => {
+            if (musicPlaying) {
+                backgroundMusic.pause();
+                musicToggle.textContent = '♪';
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log('Autoplay prevented. User interaction required.');
+                });
+                musicToggle.textContent = '🎵';
+            }
+            musicPlaying = !musicPlaying;
+        };
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Initialize
+        updateCounter();
+        createHearts();
+    </script>
+</body>
+</html>
+
